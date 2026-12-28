@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" xmlns="http://www.w3.org/2000/svg" width="1120" role="img" height="388" viewBox="0 0 1120 388">
+  <title id="title">两个 K 段独立发射，在阵列外累加</title>
+  <desc id="desc">P₀、P₁ 是同一输出的两段点积。t=0、4 发射，t=6、10 出树，阵列外按 q 顺序累加。</desc>
+  <rect x="1" y="1" width="1118" rx="9" fill="white" stroke="#b8cdd1" height="386" />
+  <text x="24" y="37" fill="#193847" font-size="25" font-weight="700" text-anchor="start">两个 K 段独立发射，在阵列外累加</text>
+  <text x="24" y="66" fill="#415e6d" font-size="16" font-weight="400" text-anchor="start">M×N×K = 8×4×8，L=6。只画 tile(0,0) 左树对输出 (0,0) 产生事件的四个拍号。</text>
+  <rect x="24" y="83" width="23" height="17" fill="#e0f2e9" stroke="#4b9072" rx="3" />
+  <text x="55" y="98" fill="#11563d" font-size="15" font-weight="630" text-anchor="start">收到 A</text>
+  <rect x="171" y="83" width="23" height="17" fill="#fff0d3" stroke="#b8812c" rx="3" />
+  <text x="202" y="98" fill="#724808" font-size="15" font-weight="630" text-anchor="start">收到 B</text>
+  <rect x="318" y="83" width="23" height="17" fill="#e3eefb" stroke="#5889b6" rx="3" />
+  <text x="349" y="98" fill="#174e7b" font-size="15" font-weight="630" text-anchor="start">开始算 C</text>
+  <rect x="488" y="83" width="23" height="17" fill="#f1e8f9" stroke="#9474ae" rx="3" />
+  <text x="519" y="98" fill="#5a387c" font-size="15" font-weight="630" text-anchor="start">出 C</text>
+  <text x="1098" y="98" fill="#415e6d" font-size="14" font-weight="500" text-anchor="end">同一格内的事件在同一拍发生</text>
+  <rect x="22" y="116" width="1076" height="32" fill="#edf3f4" stroke="none" rx="4" />
+  <text x="32" y="138" fill="#193847" font-size="15" font-weight="650" text-anchor="start">tile / 拍 t</text>
+  <text x="262.375" y="138" fill="#193847" font-size="16" font-weight="650" text-anchor="middle">0</text>
+  <text x="501.125" y="138" fill="#193847" font-size="16" font-weight="650" text-anchor="middle">4</text>
+  <text x="739.875" y="138" fill="#193847" font-size="16" font-weight="650" text-anchor="middle">6</text>
+  <text x="978.625" y="138" fill="#193847" font-size="16" font-weight="650" text-anchor="middle">10</text>
+  <text x="31" y="192.5" fill="#193847" font-size="17" font-weight="650" text-anchor="start">tile(0,0)</text>
+  <g data-tile="0,0" data-tick="0">
+    <title>tile(0,0)，t=0。收到 A[0,0:4]。收到 B[0:4,0] 并写入 W0。用 A[0,0:4] 和 B[0:4,0] 开始计算 P₀[0,0]，q=0</title>
+    <g data-event="a">
+      <rect x="167.375" y="154.0" width="190" height="21" fill="#e0f2e9" stroke="#4b9072" rx="3" />
+      <text x="262.375" y="169.5" fill="#11563d" font-size="14" font-weight="600" text-anchor="middle">收 A[0,0:4]</text>
+    </g>
+    <g data-event="b">
+      <rect x="167.375" y="177.0" width="190" height="21" fill="#fff0d3" stroke="#b8812c" rx="3" />
+      <text x="262.375" y="192.5" fill="#724808" font-size="14" font-weight="600" text-anchor="middle">B[0:4,0] → W0</text>
+    </g>
+    <g data-event="start">
+      <rect x="167.375" y="200.0" width="190" height="21" fill="#e3eefb" stroke="#5889b6" rx="3" />
+      <text x="262.375" y="215.5" fill="#174e7b" font-size="14" font-weight="600" text-anchor="middle">算 P₀[0,0]</text>
+    </g>
+  </g>
+  <g data-tile="0,0" data-tick="4">
+    <title>tile(0,0)，t=4。收到 A[0,4:8]。收到 B[4:8,0] 并写入 W1。用 A[0,4:8] 和 B[4:8,0] 开始计算 P₁[0,0]，q=1</title>
+    <g data-event="a">
+      <rect x="406.125" y="154.0" width="190" height="21" fill="#e0f2e9" stroke="#4b9072" rx="3" />
+      <text x="501.125" y="169.5" fill="#11563d" font-size="14" font-weight="600" text-anchor="middle">收 A[0,4:8]</text>
+    </g>
+    <g data-event="b">
+      <rect x="406.125" y="177.0" width="190" height="21" fill="#fff0d3" stroke="#b8812c" rx="3" />
+      <text x="501.125" y="192.5" fill="#724808" font-size="14" font-weight="600" text-anchor="middle">B[4:8,0] → W1</text>
+    </g>
+    <g data-event="start">
+      <rect x="406.125" y="200.0" width="190" height="21" fill="#e3eefb" stroke="#5889b6" rx="3" />
+      <text x="501.125" y="215.5" fill="#174e7b" font-size="14" font-weight="600" text-anchor="middle">算 P₁[0,0]</text>
+    </g>
+  </g>
+  <g data-tile="0,0" data-tick="6">
+    <title>tile(0,0)，t=6。P₀[0,0] 在本地出树</title>
+    <g data-event="out">
+      <rect x="644.875" y="177.0" width="190" height="21" fill="#f1e8f9" stroke="#9474ae" rx="3" />
+      <text x="739.875" y="192.5" fill="#5a387c" font-size="14" font-weight="600" text-anchor="middle">出 P₀[0,0]</text>
+    </g>
+  </g>
+  <g data-tile="0,0" data-tick="10">
+    <title>tile(0,0)，t=10。P₁[0,0] 在本地出树</title>
+    <g data-event="out">
+      <rect x="883.625" y="177.0" width="190" height="21" fill="#f1e8f9" stroke="#9474ae" rx="3" />
+      <text x="978.625" y="192.5" fill="#5a387c" font-size="14" font-weight="600" text-anchor="middle">出 P₁[0,0]</text>
+    </g>
+  </g>
+  <line x1="22" y1="227" x2="1098" y2="227" stroke="#d2e0e4" stroke-width="1" />
+  <line x1="143.0" y1="148" x2="143.0" y2="227" stroke="#d2e0e4" stroke-width="1" />
+  <line x1="381.75" y1="148" x2="381.75" y2="227" stroke="#d2e0e4" stroke-width="1" />
+  <line x1="620.5" y1="148" x2="620.5" y2="227" stroke="#d2e0e4" stroke-width="1" />
+  <line x1="859.25" y1="148" x2="859.25" y2="227" stroke="#d2e0e4" stroke-width="1" />
+  <line x1="1098.0" y1="148" x2="1098.0" y2="227" stroke="#d2e0e4" stroke-width="1" />
+  <text x="25" y="261" fill="#193847" font-size="17" font-weight="650" text-anchor="start">阵列外累加  ·  同一命令的输出 (0,0)</text>
+  <rect x="28" y="275" width="245" height="59" fill="#f3f6f7" stroke="#afc3c9" rx="5" />
+  <text x="150.5" y="296" fill="#415e6d" font-size="14" font-weight="500" text-anchor="middle">初值</text>
+  <text x="150.5" y="321" fill="#193847" font-size="17" font-weight="650" text-anchor="middle">C₀[0,0]</text>
+  <rect x="373" y="275" width="310" height="59" fill="#f3f6f7" stroke="#afc3c9" rx="5" />
+  <text x="528.0" y="296" fill="#415e6d" font-size="14" font-weight="500" text-anchor="middle">收到 P₀ 后</text>
+  <text x="528.0" y="321" fill="#193847" font-size="17" font-weight="650" text-anchor="middle">C₀[0,0] + P₀[0,0]</text>
+  <rect x="776" y="275" width="315" height="59" fill="#f3f6f7" stroke="#afc3c9" rx="5" />
+  <text x="933.5" y="296" fill="#415e6d" font-size="14" font-weight="500" text-anchor="middle">收到 P₁ 后</text>
+  <text x="933.5" y="321" fill="#193847" font-size="17" font-weight="650" text-anchor="middle">C₀[0,0] + P₀[0,0] + P₁[0,0]</text>
+  <line x1="282" y1="305" x2="361" y2="305" stroke="#415e6d" stroke-width="2" />
+  <polygon points="361,305 354,301 354,309" fill="#415e6d" />
+  <line x1="692" y1="305" x2="764" y2="305" stroke="#415e6d" stroke-width="2" />
+  <polygon points="764,305 757,301 757,309" fill="#415e6d" />
+  <text x="25" y="366" fill="#193847" font-size="16" font-weight="400" text-anchor="start">紫格的 P 是本地点积。下方箭头表示更新顺序，传输、累加流水和写回各自还可占用时钟拍。</text>
+</svg>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>类Gemmini WS · NEXUS MPU</title>
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="inspection.css">
+  <script defer src="gemmini_examples.js"></script>
+  <script defer src="gemmini_engine.js"></script>
+  <script defer src="gemmini_view.js"></script>
+  <script defer src="inspection.js"></script>
+  <script defer src="performance.js"></script>
+  <script defer src="workload_catalog.js"></script>
+  <script defer src="workload_model.js"></script>
+  <script defer src="workloads.js"></script>
+  <script defer src="playback.js"></script>
+</head>
+<body data-flow="gemmini">
+<header class="topbar">
+  <div class="wrap brandbar"><div class="brand"><i class="brand-icon" aria-hidden="true"><b></b><b></b><b></b><b></b></i><strong>NEXUS</strong><span class="brand-divider"></span><span>MPU 数据流实验台</span></div></div>
+</header>
+<main class="wrap">
+  <nav class="flow-nav" aria-label="数据流"><a href="cube_core.html">类Cube Core-WS</a><a aria-current="page" href="gemmini.html">类Gemmini WS</a></nav>
+  <a id="compare-link" href="cube_core.html" aria-label="带入当前配置，切换至类Cube Core-WS的对应位置" title="带入当前配置，切换至类Cube Core-WS的对应位置"><span aria-hidden="true">⇄</span>对比</a>
+  <div class="hero" id="overview"><div><h1>类Gemmini WS · 4×4 组合 tile</h1><p>逐拍查看整列装权、A 向东传递和部分和向下接力。</p></div><button class="primary" id="configure" type="button"><span aria-hidden="true">⚙</span> 配置与矩阵输入</button></div>
+  <div id="metrics" class="metrics"></div>
+  <section id="playback" class="panel playback" aria-labelledby="clock-title">
+    <div class="clock-tools"><div class="clock-read"><span class="eyelabel" id="clock-title">当前拍</span><strong id="clock">0</strong><span id="last-tick"></span></div>
+    <div class="play-actions"><button id="prev" aria-label="上一拍" title="上一拍（←）">◀</button><button id="play" class="play" type="button">播放</button><button id="next" aria-label="下一拍" title="下一拍（→）">▶</button>
+    <label class="speed">速度<select id="speed"><option value="1000">1 拍/秒</option><option value="500" selected>2 拍/秒</option><option value="250">4 拍/秒</option><option value="125">8 拍/秒</option></select></label></div></div>
+    <div class="milestones"><label>跳至面板首发 <select id="panel-jump"></select></label><span id="panel-info"></span></div>
+    <div class="notation" id="notation"><h3>时序记号</h3>
+      <p><b>G</b> GEMM 任务，从 1 开始 · <b>b</b> 输出列块 · <b>q</b> 公共维度 K 的分段 · <b>W</b> tile 的权重页（W0、W1） · <b>m</b> 输出矩阵 C 的行号，也是 A 的行号。</p>
+      <p><code>G1 · b0 q0 · W0 · m0</code> 表示第一个任务用 W0 页计算第 0 行、第 0 个输出列块在第 0 个 K 段上的部分和。</p></div>
+    <div class="scrub"><input type="range" id="seek" min="0" max="1" value="0" aria-label="选择时钟拍"><div class="ruler" id="ruler"></div></div>
+  </section>
+  <div class="lab">
+    <section id="array" class="panel array-panel" aria-labelledby="mesh-title"><div class="section-head"><div><h2 id="mesh-title">阵列数据流</h2><p id="array-desc"></p></div><span class="tick-tag" id="array-tick"></span></div>
+      <div class="mesh-navigation" id="mesh-navigation" hidden></div>
+      <div class="mesh-scroll" tabindex="0" aria-label="可滚动的物理阵列"><div id="mesh"></div></div>
+      <div class="mesh-foot"><span><i class="key k-a"></i>A 向东</span><span><i class="key k-b"></i>B 向南</span><span><i class="key k-i"></i>tile 发射</span><span><i class="key k-o"></i>结果返回</span></div>
+      <div class="frame-counts" id="frame-counts"></div>
+    </section>
+    <section id="inspector" class="panel inspector" aria-labelledby="inspect-title"><div class="section-head"><div><h2 id="inspect-title">Tile 探针</h2><p>点击阵列中的 tile 查看寄存器与事件。</p></div><span class="tile-id" id="tile-title"></span></div>
+      <div id="probe"></div>
+    </section>
+  </div>
+  <section class="panel lower" id="pipeline" aria-labelledby="pipeline-title"><div class="section-head"><div><h2 id="pipeline-title">Tile 计算流水线</h2><p id="pipeline-context"></p></div></div><div id="pipeline-stages"></div></section>
+  <section id="timeline" class="panel lower"></section>
+  <section id="matrix-output" class="panel lower"></section>
+  <details id="model" class="panel model"><summary>调度约定与 Python 校验</summary><div><p>每个北口每拍可发送一个 4×4 权重块，先送往最远的 tile。整列同拍写页，相邻列晚一拍。顶层当拍收 A 并计算，下层在上层发射后第 L 拍接收部分和并发射。数据流采用完整行端口，II=1。</p><p>W0、W1 交替驻留。不同任务独立累加，共享页与端口。上层 Pout 送同列下一行。底部 tile 在本地返回的同一拍提交有效列，按任务和 C[m,n] 累加。最后一个 K 段到达时，该元素完成。</p><p>导出后可运行 <code>python verify.py gemmini_results.json</code>，用 Python 独立核对最终矩阵、首发、逐列提交和最后完成拍。导出表 columnSubmissions 的每条记录从 firstTick 起逐拍提交一行，覆盖从 n0 开始的 width 个元素。<a href="../Gemmini类型数据流/Gemmini类型数据流.md">数据流与时序图</a></p><button type="button" id="export">下载配置与结果 JSON</button></div></details>
+  <section class="panel lower perf" id="performance" aria-labelledby="perf-title">
+    <div class="section-head">
+      <div><h2 id="perf-title">阵列利用率与吞吐率</h2><p id="perf-period"></p></div>
+      <span class="tick-tag" id="perf-tick"></span>
+    </div>
+    <dl id="perf-summary" class="perf-summary"></dl>
+    <figure class="perf-figure">
+      <figcaption id="perf-help">第三图按标量计数。每个底部 tile 独立提交 1～4 个有效输出列，上层 Pout 仅在阵列内传递。一个 C 元素收齐所有 K 段时计为完成。点击任一图或使用左右方向键，三图共用的游标会定位到同一拍。</figcaption>
+      <div id="perf-plot" role="slider" tabindex="0" aria-label="性能图上的时钟拍" aria-describedby="perf-help" aria-valuemin="0">
+        <svg id="perf-svg" aria-hidden="true"></svg>
+      </div>
+      <p id="perf-current"></p>
+    </figure>
+  </section>
+  <section class="panel lower" id="peak-compute" aria-labelledby="peak-title">
+    <div class="section-head">
+      <div><h2 id="peak-title">阵列理论峰值</h2><p>满载时每个标量 PE 每拍完成 1 MAC，按 1 MAC = 2 FLOP 换算。</p></div>
+      <label class="workload-field" for="workload-frequency">假设时钟频率（GHz）
+        <input id="workload-frequency" type="number" value="1" min="0" step="any" required aria-describedby="frequency-error">
+      </label>
+    </div>
+    <p id="frequency-error" class="frequency-error" hidden>请输入大于零的有效频率。</p>
+    <dl class="perf-summary peak-summary">
+      <div><dt>物理 PE 数</dt><dd><span id="peak-pes"></span><small id="peak-geometry"></small></dd></div>
+      <div><dt>满载吞吐（MAC/拍）</dt><dd id="peak-macs"></dd></div>
+      <div><dt>理论峰值（TFLOP/s）</dt><dd id="peak-tflops"></dd></div>
+    </dl>
+  </section>
+  <section class="panel lower" id="workloads" aria-labelledby="workloads-title">
+    <div class="section-head">
+      <div><h2 id="workloads-title">LLM 负载性能</h2><p id="workload-context"></p></div>
+      <label class="workload-field" for="workload-phase">推理阶段
+        <select id="workload-phase"><option value="all">全部阶段</option><option value="prefill">Prefill</option><option value="decode">Decode</option><option value="chunked_prefill">分块 Prefill</option><option value="mixed">混合批次</option><option value="unspecified">未指定</option></select>
+      </label>
+    </div>
+    <p class="workload-notes">每行按单次稠密 GEMM 独立估算。注意力按外接矩形计入 MNK，包含被因果掩码覆盖的位置。次数与统计范围沿用调研记录。</p>
+    <div id="workload-scroll" class="workload-scroll" role="region" aria-label="LLM 负载性能表，可滚动查看" tabindex="0">
+      <table class="workload-table" aria-labelledby="workloads-title">
+        <thead><tr><th scope="col">模型 / ID</th><th scope="col">算子 / 阶段</th><th scope="col">M×N×K</th><th scope="col">总拍数</th><th scope="col">延迟（μs）</th><th scope="col">平均 MAC/拍</th><th scope="col">PE 利用率</th><th scope="col">等效 TFLOP/s</th><th scope="col">次数 / 范围</th></tr></thead>
+        <tbody id="workload-rows"></tbody>
+      </table>
+    </div>
+    <p class="workload-notes">利用率 = MNK ÷（PE 数 × 总拍数），等效算力 = 理论峰值 × 利用率。延迟按所设频率换算，仅含阵列计算与排空。<a href="workload_catalog.js">本页内置的 40 项负载</a></p>
+  </section>
+</main>
+<dialog id="settings" aria-labelledby="settings-title"><form id="edit-form"><div class="dialog-title"><div><h2 id="settings-title">配置与矩阵输入</h2><p>确认后从第 0 拍重新计算。</p></div><button type="button" aria-label="关闭配置" class="dismiss" id="close-settings">×</button></div>
+  <div class="dialog-body"><div class="task-count-row"><label>GEMM 任务数<select id="task-count"><option value="1">1 个任务</option><option value="2">2 个任务</option><option value="3">3 个任务</option></select></label></div>
+  <fieldset class="hw"><legend>阵列参数</legend><div id="hardware-fields" class="fields"></div></fieldset>
+  <div id="task-editors"></div><div id="form-error" class="error" role="alert" hidden></div></div>
+  <div class="dialog-footer"><button type="button" id="cancel">取消</button><button class="primary" type="submit">应用并计算</button></div>
+</form></dialog>
+</body></html>

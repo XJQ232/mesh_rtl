@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" xmlns="http://www.w3.org/2000/svg" width="1120" role="img" height="642" viewBox="0 0 1120 642">
+  <title id="title">首波中各 tile 在 A、B 到达当拍发射</title>
+  <desc id="desc">横轴是拍号，纵轴是 tile 坐标。四个 tile 在 t=0、1、1、2 首发，t=2、3、3、4 得到成对的点积。</desc>
+  <rect x="1" y="1" width="1118" rx="9" fill="white" stroke="#b8cdd1" height="640" />
+  <text x="24" y="37" fill="#193847" font-size="25" font-weight="700" text-anchor="start">首波中各 tile 在 A、B 到达当拍发射</text>
+  <text x="24" y="66" fill="#415e6d" font-size="16" font-weight="400" text-anchor="start">M×N×K = 2×4×4，L=2。A 从西向东，B 从北向南，每跳一拍。</text>
+  <rect x="24" y="83" width="23" height="17" fill="#e0f2e9" stroke="#4b9072" rx="3" />
+  <text x="55" y="98" fill="#11563d" font-size="15" font-weight="630" text-anchor="start">收到 A</text>
+  <rect x="171" y="83" width="23" height="17" fill="#fff0d3" stroke="#b8812c" rx="3" />
+  <text x="202" y="98" fill="#724808" font-size="15" font-weight="630" text-anchor="start">收到 B</text>
+  <rect x="318" y="83" width="23" height="17" fill="#e3eefb" stroke="#5889b6" rx="3" />
+  <text x="349" y="98" fill="#174e7b" font-size="15" font-weight="630" text-anchor="start">开始算 C</text>
+  <rect x="488" y="83" width="23" height="17" fill="#f1e8f9" stroke="#9474ae" rx="3" />
+  <text x="519" y="98" fill="#5a387c" font-size="15" font-weight="630" text-anchor="start">出 C</text>
+  <text x="1098" y="98" fill="#415e6d" font-size="14" font-weight="500" text-anchor="end">同一格内的事件在同一拍发生</text>
+  <rect x="22" y="116" width="1076" height="32" fill="#edf3f4" stroke="none" rx="4" />
+  <text x="32" y="138" fill="#193847" font-size="15" font-weight="650" text-anchor="start">tile / 拍 t</text>
+  <text x="238.5" y="138" fill="#193847" font-size="16" font-weight="650" text-anchor="middle">0</text>
+  <text x="429.5" y="138" fill="#193847" font-size="16" font-weight="650" text-anchor="middle">1</text>
+  <text x="620.5" y="138" fill="#193847" font-size="16" font-weight="650" text-anchor="middle">2</text>
+  <text x="811.5" y="138" fill="#193847" font-size="16" font-weight="650" text-anchor="middle">3</text>
+  <text x="1002.5" y="138" fill="#193847" font-size="16" font-weight="650" text-anchor="middle">4</text>
+  <text x="31" y="192.5" fill="#193847" font-size="17" font-weight="650" text-anchor="start">tile(0,0)</text>
+  <g data-tile="0,0" data-tick="0">
+    <title>tile(0,0)，t=0。收到 A0。收到 B01 并写入 W0。用 A0 和 B01 开始计算 C[0,0:2]，W0</title>
+    <g data-event="a">
+      <rect x="147.0" y="154.0" width="183.0" height="21" fill="#e0f2e9" stroke="#4b9072" rx="3" />
+      <text x="238.5" y="169.5" fill="#11563d" font-size="14" font-weight="600" text-anchor="middle">收 A0</text>
+    </g>
+    <g data-event="b">
+      <rect x="147.0" y="177.0" width="183.0" height="21" fill="#fff0d3" stroke="#b8812c" rx="3" />
+      <text x="238.5" y="192.5" fill="#724808" font-size="14" font-weight="600" text-anchor="middle">B01 → W0</text>
+    </g>
+    <g data-event="start">
+      <rect x="147.0" y="200.0" width="183.0" height="21" fill="#e3eefb" stroke="#5889b6" rx="3" />
+      <text x="238.5" y="215.5" fill="#174e7b" font-size="14" font-weight="600" text-anchor="middle">算 C[0,0:2]</text>
+    </g>
+  </g>
+  <g data-tile="0,0" data-tick="2">
+    <title>tile(0,0)，t=2。C[0,0:2] 在本地出树，结果为 90 和 100</title>
+    <g data-event="out">
+      <rect x="529.0" y="177.0" width="183.0" height="21" fill="#f1e8f9" stroke="#9474ae" rx="3" />
+      <text x="620.5" y="192.5" fill="#5a387c" font-size="14" font-weight="600" text-anchor="middle">出 90, 100</text>
+    </g>
+  </g>
+  <line x1="22" y1="227" x2="1098" y2="227" stroke="#d2e0e4" stroke-width="1" />
+  <text x="31" y="271.5" fill="#193847" font-size="17" font-weight="650" text-anchor="start">tile(0,1)</text>
+  <g data-tile="0,1" data-tick="1">
+    <title>tile(0,1)，t=1。收到 A0。收到 B23 并写入 W0。用 A0 和 B23 开始计算 C[0,2:4]，W0</title>
+    <g data-event="a">
+      <rect x="338.0" y="233.0" width="183.0" height="21" fill="#e0f2e9" stroke="#4b9072" rx="3" />
+      <text x="429.5" y="248.5" fill="#11563d" font-size="14" font-weight="600" text-anchor="middle">收 A0</text>
+    </g>
+    <g data-event="b">
+      <rect x="338.0" y="256.0" width="183.0" height="21" fill="#fff0d3" stroke="#b8812c" rx="3" />
+      <text x="429.5" y="271.5" fill="#724808" font-size="14" font-weight="600" text-anchor="middle">B23 → W0</text>
+    </g>
+    <g data-event="start">
+      <rect x="338.0" y="279.0" width="183.0" height="21" fill="#e3eefb" stroke="#5889b6" rx="3" />
+      <text x="429.5" y="294.5" fill="#174e7b" font-size="14" font-weight="600" text-anchor="middle">算 C[0,2:4]</text>
+    </g>
+  </g>
+  <g data-tile="0,1" data-tick="3">
+    <title>tile(0,1)，t=3。C[0,2:4] 在本地出树，结果为 110 和 120</title>
+    <g data-event="out">
+      <rect x="720.0" y="256.0" width="183.0" height="21" fill="#f1e8f9" stroke="#9474ae" rx="3" />
+      <text x="811.5" y="271.5" fill="#5a387c" font-size="14" font-weight="600" text-anchor="middle">出 110, 120</text>
+    </g>
+  </g>
+  <line x1="22" y1="306" x2="1098" y2="306" stroke="#d2e0e4" stroke-width="1" />
+  <text x="31" y="350.5" fill="#193847" font-size="17" font-weight="650" text-anchor="start">tile(1,0)</text>
+  <g data-tile="1,0" data-tick="1">
+    <title>tile(1,0)，t=1。收到 A1。收到 B01 并写入 W0。用 A1 和 B01 开始计算 C[1,0:2]，W0</title>
+    <g data-event="a">
+      <rect x="338.0" y="312.0" width="183.0" height="21" fill="#e0f2e9" stroke="#4b9072" rx="3" />
+      <text x="429.5" y="327.5" fill="#11563d" font-size="14" font-weight="600" text-anchor="middle">收 A1</text>
+    </g>
+    <g data-event="b">
+      <rect x="338.0" y="335.0" width="183.0" height="21" fill="#fff0d3" stroke="#b8812c" rx="3" />
+      <text x="429.5" y="350.5" fill="#724808" font-size="14" font-weight="600" text-anchor="middle">B01 → W0</text>
+    </g>
+    <g data-event="start">
+      <rect x="338.0" y="358.0" width="183.0" height="21" fill="#e3eefb" stroke="#5889b6" rx="3" />
+      <text x="429.5" y="373.5" fill="#174e7b" font-size="14" font-weight="600" text-anchor="middle">算 C[1,0:2]</text>
+    </g>
+  </g>
+  <g data-tile="1,0" data-tick="3">
+    <title>tile(1,0)，t=3。C[1,0:2] 在本地出树，结果为 50 和 56</title>
+    <g data-event="out">
+      <rect x="720.0" y="335.0" width="183.0" height="21" fill="#f1e8f9" stroke="#9474ae" rx="3" />
+      <text x="811.5" y="350.5" fill="#5a387c" font-size="14" font-weight="600" text-anchor="middle">出 50, 56</text>
+    </g>
+  </g>
+  <line x1="22" y1="385" x2="1098" y2="385" stroke="#d2e0e4" stroke-width="1" />
+  <text x="31" y="429.5" fill="#193847" font-size="17" font-weight="650" text-anchor="start">tile(1,1)</text>
+  <g data-tile="1,1" data-tick="2">
+    <title>tile(1,1)，t=2。收到 A1。收到 B23 并写入 W0。用 A1 和 B23 开始计算 C[1,2:4]，W0</title>
+    <g data-event="a">
+      <rect x="529.0" y="391.0" width="183.0" height="21" fill="#e0f2e9" stroke="#4b9072" rx="3" />
+      <text x="620.5" y="406.5" fill="#11563d" font-size="14" font-weight="600" text-anchor="middle">收 A1</text>
+    </g>
+    <g data-event="b">
+      <rect x="529.0" y="414.0" width="183.0" height="21" fill="#fff0d3" stroke="#b8812c" rx="3" />
+      <text x="620.5" y="429.5" fill="#724808" font-size="14" font-weight="600" text-anchor="middle">B23 → W0</text>
+    </g>
+    <g data-event="start">
+      <rect x="529.0" y="437.0" width="183.0" height="21" fill="#e3eefb" stroke="#5889b6" rx="3" />
+      <text x="620.5" y="452.5" fill="#174e7b" font-size="14" font-weight="600" text-anchor="middle">算 C[1,2:4]</text>
+    </g>
+  </g>
+  <g data-tile="1,1" data-tick="4">
+    <title>tile(1,1)，t=4。C[1,2:4] 在本地出树，结果为 62 和 68</title>
+    <g data-event="out">
+      <rect x="911.0" y="414.0" width="183.0" height="21" fill="#f1e8f9" stroke="#9474ae" rx="3" />
+      <text x="1002.5" y="429.5" fill="#5a387c" font-size="14" font-weight="600" text-anchor="middle">出 62, 68</text>
+    </g>
+  </g>
+  <line x1="22" y1="464" x2="1098" y2="464" stroke="#d2e0e4" stroke-width="1" />
+  <line x1="143.0" y1="148" x2="143.0" y2="464" stroke="#d2e0e4" stroke-width="1" />
+  <line x1="334.0" y1="148" x2="334.0" y2="464" stroke="#d2e0e4" stroke-width="1" />
+  <line x1="525.0" y1="148" x2="525.0" y2="464" stroke="#d2e0e4" stroke-width="1" />
+  <line x1="716.0" y1="148" x2="716.0" y2="464" stroke="#d2e0e4" stroke-width="1" />
+  <line x1="907.0" y1="148" x2="907.0" y2="464" stroke="#d2e0e4" stroke-width="1" />
+  <line x1="1098.0" y1="148" x2="1098.0" y2="464" stroke="#d2e0e4" stroke-width="1" />
+  <text x="28" y="502" fill="#193847" font-size="17" font-weight="650" text-anchor="start">2×2 阵列的传递方向</text>
+  <text x="161" y="525" fill="#724808" font-size="14" font-weight="650" text-anchor="middle">B01</text>
+  <line x1="161" y1="529" x2="161" y2="541" stroke="#b8812c" stroke-width="2" />
+  <polygon points="161,541 157,534 165,534" fill="#b8812c" />
+  <line x1="161" y1="570" x2="161" y2="593" stroke="#b8812c" stroke-width="2" />
+  <polygon points="161,593 157,586 165,586" fill="#b8812c" />
+  <text x="318" y="525" fill="#724808" font-size="14" font-weight="650" text-anchor="middle">B23</text>
+  <line x1="318" y1="529" x2="318" y2="541" stroke="#b8812c" stroke-width="2" />
+  <polygon points="318,541 314,534 322,534" fill="#b8812c" />
+  <line x1="318" y1="570" x2="318" y2="593" stroke="#b8812c" stroke-width="2" />
+  <polygon points="318,593 314,586 322,586" fill="#b8812c" />
+  <text x="34" y="562" fill="#11563d" font-size="15" font-weight="650" text-anchor="start">A0</text>
+  <line x1="65" y1="557" x2="110" y2="557" stroke="#4b9072" stroke-width="2" />
+  <polygon points="110,557 103,553 103,561" fill="#4b9072" />
+  <line x1="210" y1="557" x2="267" y2="557" stroke="#4b9072" stroke-width="2" />
+  <polygon points="267,557 260,553 260,561" fill="#4b9072" />
+  <rect x="112" y="543" width="96" height="28" fill="#f4f7f8" stroke="#bdcfd3" rx="4" />
+  <text x="160" y="562" fill="#193847" font-size="15" font-weight="600" text-anchor="middle">tile(0,0)</text>
+  <rect x="269" y="543" width="96" height="28" fill="#f4f7f8" stroke="#bdcfd3" rx="4" />
+  <text x="317" y="562" fill="#193847" font-size="15" font-weight="600" text-anchor="middle">tile(0,1)</text>
+  <text x="34" y="614" fill="#11563d" font-size="15" font-weight="650" text-anchor="start">A1</text>
+  <line x1="65" y1="609" x2="110" y2="609" stroke="#4b9072" stroke-width="2" />
+  <polygon points="110,609 103,605 103,613" fill="#4b9072" />
+  <line x1="210" y1="609" x2="267" y2="609" stroke="#4b9072" stroke-width="2" />
+  <polygon points="267,609 260,605 260,613" fill="#4b9072" />
+  <rect x="112" y="595" width="96" height="28" fill="#f4f7f8" stroke="#bdcfd3" rx="4" />
+  <text x="160" y="614" fill="#193847" font-size="15" font-weight="600" text-anchor="middle">tile(1,0)</text>
+  <rect x="269" y="595" width="96" height="28" fill="#f4f7f8" stroke="#bdcfd3" rx="4" />
+  <text x="317" y="614" fill="#193847" font-size="15" font-weight="600" text-anchor="middle">tile(1,1)</text>
+  <line x1="407" y1="506" x2="407" y2="623" stroke="#d2e0e4" stroke-width="1" />
+  <text x="435" y="537" fill="#193847" font-size="17" font-weight="650" text-anchor="start">沿 tile(0,1) 读一遍</text>
+  <text x="435" y="567" fill="#193847" font-size="16" font-weight="400" text-anchor="start">t=1  收到 A0 和 B23，两棵树同时启动。</text>
+  <text x="435" y="597" fill="#193847" font-size="16" font-weight="400" text-anchor="start">t=3  第 2、3 列的点积出树，依次为 110、120。</text>
+</svg>
